@@ -17,9 +17,9 @@ checks is in the **trace**.
 Run your own instance using the instructions below. **Run audit** and **Audit all
 visits** call your Decision-1.1 deployment and incur (very small) charges.
 
-![Shelf Check: a store visit's photos go to Decision-1.1 with the checks for every live campaign in one request; each campaign gets Pass, Fail or Review.](docs/overview.svg)
+![Shelf Check: three demo store visits (drinks fridge, coffee bay, clothing display), each audited in one Decision-1.1 request; checks appear with their probabilities and each campaign gets a verdict.](docs/overview.svg)
 
-*The animation illustrates the flow, not measured speed or a recorded run.*
+*Real demo photos (AI-generated) and probabilities from recorded runs; the animation's pacing is illustrative.*
 
 ## How it works
 
