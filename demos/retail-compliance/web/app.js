@@ -173,10 +173,30 @@ function selectScenario(id) {
     el("span", { class: "case-photos mono", text: v.photos.map((p) => p.type).join(" · ") }),
     el("span", { class: "case-verdict", "data-visit": v.id })))));
   selectDocument(s.documents[0].id);
+  renderQuestions();
   setStatus("Choose a visit and run the audit.");
   $("elapsed").textContent = "";
   renderTrace();
   selectVisit(s.visits[0].id);
+}
+
+function renderQuestions() {
+  const s = scenario();
+  const total = s.campaigns.reduce((n, c) => n + c.checks.length, 0);
+  const x = s.campaigns[0].extraction;
+  $("questions-note").textContent = `${total} checks · ${prettyModel(x.model)}, once per campaign, before any store visit`;
+  $("questions").replaceChildren(...s.campaigns.map((c) => el("article", { class: "question-campaign" },
+    el("div", { class: "question-head" }, el("h3", { text: c.name }),
+      el("span", { class: "muted", text: `${c.checks.length} checks · ${c.not_checkable.length} left to a person` })),
+    el("ol", { class: "question-list" }, c.checks.map((k) => el("li", {},
+      el("span", { class: "question-text", text: k.requirement }),
+      el("span", { class: "question-meta" },
+        el("span", { class: "source", text: k.rule }),
+        el("span", { class: "mono", text: `${k.photos.join(" + ")}${k.uses_reference ? " + lookbook" : ""}` }))))),
+    c.not_checkable.length ? el("details", { class: "not-checkable" },
+      el("summary", { text: `${c.not_checkable.length} rules a photo can't check (left to a person)` }),
+      el("ul", {}, c.not_checkable.map((k) => el("li", {}, `${k.requirement} `,
+        el("span", { class: "mono", text: k.reason.replaceAll("_", " ") }))))) : null)));
 }
 
 function selectDocument(id) {

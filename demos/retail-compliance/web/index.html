@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shelf Check: retail campaign compliance with Decision-1.1</title>
-  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/style.css?v=7">
 </head>
 <body>
   <header class="header">
@@ -41,9 +41,17 @@
       </div>
     </section>
 
+    <section class="panel questions-panel" aria-labelledby="questions-heading">
+      <div class="panel-header">
+        <div><span class="eyebrow">2 · REFINED INTO QUESTIONS</span><h2 id="questions-heading">Clear checks, written once per campaign</h2></div>
+        <p class="muted" id="questions-note"></p>
+      </div>
+      <div class="question-campaigns" id="questions"></div>
+    </section>
+
     <section class="panel case-panel" aria-labelledby="case-heading">
       <div class="panel-header">
-        <div><span class="eyebrow">2 · STORE VISITS</span><h2 id="case-heading">Store visits</h2></div>
+        <div><span class="eyebrow">3 · STORE VISITS</span><h2 id="case-heading">Store visits</h2></div>
         <div class="actions">
           <button id="run-all" class="secondary" type="button">Audit all visits</button>
           <button id="run" class="primary" type="button"><span id="run-label">Run audit</span><span aria-hidden="true">&#8599;</span></button>
@@ -84,6 +92,6 @@
       <figcaption><span id="viewer-caption"></span><button id="viewer-close" class="quiet" type="button">Close &#10005;</button></figcaption>
     </figure>
   </dialog>
-  <script src="/static/app.js?v=7"></script>
+  <script src="/static/app.js?v=8"></script>
 </body>
 </html>
