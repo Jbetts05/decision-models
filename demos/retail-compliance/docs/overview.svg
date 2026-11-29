@@ -33,9 +33,7 @@
   <rect class="card" x="32" y="58" width="220" height="252" rx="14"/>
   <rect x="48" y="74" width="188" height="92" rx="8" fill="#e9e4dc"/>
   <g fill="#b11f4b" opacity=".85"><rect x="60" y="84" width="22" height="30" rx="2"/><rect x="86" y="84" width="22" height="30" rx="2"/><rect x="112" y="84" width="22" height="30" rx="2"/></g>
-  <g fill="#1f4e9c" opacity=".85"><rect x="60" y="124" width="22" height="30" rx="2"/><rect x="86" y="124" width="22" height="30" rx="2"/></g><rect x="112" y="124" width="22" height="30" rx="2" fill="#b11f4b" opacity=".85"/>
-  <g fill="#242424" opacity=".8"><rect x="112" y="124" width="22" height="30" rx="2"/><rect x="138" y="124" width="22" height="30" rx="2"/></g>
-  <g fill="#2e7d4f" opacity=".85"><rect x="164" y="124" width="22" height="30" rx="2"/><rect x="190" y="124" width="22" height="30" rx="2"/></g>
+  <g opacity=".85"><rect x="58" y="124" width="20" height="30" rx="2" fill="#1f4e9c"/><rect x="81" y="124" width="20" height="30" rx="2" fill="#1f4e9c"/><rect x="104" y="124" width="20" height="30" rx="2" fill="#b11f4b"/><rect x="127" y="124" width="20" height="30" rx="2" fill="#242424"/><rect x="150" y="124" width="20" height="30" rx="2" fill="#242424"/><rect x="173" y="124" width="20" height="30" rx="2" fill="#2e7d4f"/><rect x="196" y="124" width="20" height="30" rx="2" fill="#2e7d4f"/></g>
   <text class="e" x="48" y="184">BAY</text>
   <rect x="48" y="196" width="90" height="56" rx="8" fill="#e9e4dc"/><rect x="58" y="222" width="30" height="12" rx="2" fill="#ffffff"/>
   <rect x="146" y="196" width="90" height="56" rx="8" fill="#e9e4dc"/><rect x="160" y="212" width="40" height="12" rx="2" fill="#f2c94c"/>

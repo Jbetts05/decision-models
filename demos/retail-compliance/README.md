@@ -32,7 +32,7 @@ Bounded checks (scenarios/*/questions/)  ──  reviewed and edited before use
       ▼
 Microsoft-Decision-1.1, one request per visit: each check sees only the photos it needs
       ▼
-Pass / Fail / Review for every campaign
+Pass / Fail / Review for every live campaign
 ```
 
 The generative model does the expensive interpretation once. The decision model does

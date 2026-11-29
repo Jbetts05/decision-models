@@ -44,7 +44,7 @@ Run your own instance using the setup guide. Selecting **Run audit** invokes you
 Decision-1.1 deployment and incurs (very small) charges. Store images are
 AI-generated and brands are fictional.
 
-![Shelf Check: a store visit's photos go to Decision-1.1 with every campaign's checks; each campaign gets Pass, Fail or Review. The animation illustrates the flow, not measured speed.](demos/retail-compliance/docs/overview.svg)
+![Shelf Check: a store visit's photos go to Decision-1.1 with the checks for every live campaign in one request; each campaign gets Pass, Fail or Review. The animation illustrates the flow, not measured speed.](demos/retail-compliance/docs/overview.svg)
 
 ## Get the source
 
