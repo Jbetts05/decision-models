@@ -8,9 +8,8 @@ campaign policies with **Microsoft-Decision-1.1**: every check, for every live
 campaign, answered in one request per store visit.
 
 The web demo starts where a rep starts: with the **campaign documents** the store was
-sent, shown as documents rather than extracted rules. Below them are **three store
-visits per scenario** to audit. The extraction step that turned the documents into
-checks is in the **trace**.
+sent. Below them are **three store visits per scenario** to audit. The extraction
+step that turned the documents into checks is in the **trace**.
 
 **[Run locally](#get-started)**
 
@@ -67,8 +66,9 @@ has all its photos, so every check is answered by Decision-1.1:
 | **Clothing display** | Harlow & Pine Autumn Edit (2 September 2027) | Dressed to the lookbook · Scarf missing · Untidy jumper table |
 
 All 12 campaign verdicts on these visits matched the expected output in three
-repeat runs, at about 0.8 to 1.8 s per request. Individual checks below the 50%
-confidence gate still show as *needs review* (one, on the crushed-pack visit). **They were picked because they
+repeat runs, at about 0.8 to 1.8 s per request. A check below the 50% confidence
+gate shows as *unsure* and goes to a person (one, on the crushed-pack visit).
+**They were picked because they
 work**, and two of the questions were edited while choosing them (see
 [development](#how-the-questions-and-labels-were-developed)). The full evaluation
 set below includes the cases the model gets wrong. The live campaigns and visits are
