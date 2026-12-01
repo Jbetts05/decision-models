@@ -140,9 +140,6 @@ async function loadCatalog() {
     return;
   }
   const all = state.catalog.scenarios;
-  const count = (f) => all.reduce((n, s) => n + f(s), 0);
-  $("dataset-counts").textContent = `${all.length} scenarios / ${count((s) => s.visits.length)} visits / ` +
-    `${count((s) => s.documents.length)} documents / ${count((s) => s.campaigns.reduce((m, c) => m + c.checks.length, 0))} checks`;
   $("connection").textContent = `${state.catalog.model} ready`;
   $("connection-dot").className = "dot ready";
   $("scenarios").replaceChildren(...all.map((s) => el("button", {
@@ -160,7 +157,6 @@ function selectScenario(id) {
   $("download").disabled = true;
   for (const tab of document.querySelectorAll(".scenario-tab")) tab.setAttribute("aria-pressed", String(tab.dataset.id === id));
   const s = scenario();
-  $("doc-note").textContent = `${s.documents.length} documents · the rep and the model start from the same text`;
   $("case-heading").textContent = `${s.store} · ${s.audit}`;
   $("run-all").textContent = `Audit all ${s.visits.length} visits`;
   $("cases").replaceChildren(...s.visits.map((v, n) => el("button", {
@@ -205,7 +201,7 @@ function selectVisit(id) {
   const references = scenario().campaigns.filter((c) => c.reference).map((c) => el("figure", { class: "photo reference" },
     el("a", { href: c.reference, target: "_blank", rel: "noopener" },
       el("img", { src: c.reference, alt: `Approved lookbook for ${c.name}`, loading: "lazy" })),
-    el("figcaption", {}, el("span", { class: "eyebrow", text: "LOOKBOOK" }), el("span", { text: "from the brief, sent as the reference" }))));
+    el("figcaption", {}, el("span", { class: "eyebrow", text: "LOOKBOOK" }), el("span", { text: "From the brief; the display is compared with it" }))));
   $("photos").replaceChildren(...photos, ...references);
   renderExpected();
   const result = state.results[id];
@@ -226,7 +222,7 @@ function renderExpected() {
 function renderEmptyCampaigns() {
   $("metrics").hidden = true;
   $("campaigns").replaceChildren(...scenario().campaigns.map((c) => el("article", { class: "lane" },
-    el("div", { class: "lane-header" }, el("div", {}, el("h2", { text: c.name }), el("p", { text: `${c.checks.length} approved checks · run the audit to see results` })),
+    el("div", { class: "lane-header" }, el("div", {}, el("h2", { text: c.name }), el("p", { text: `${c.checks.length} checks · not run yet` })),
       el("span", { class: "badge pending", text: "NOT RUN" })))));
 }
 
@@ -251,16 +247,16 @@ function renderResult(r) {
     metric("Model latency", fmtMs(r.latency_ms)), metric("Input tokens", fmtInt(r.usage.input_tokens)),
     metric("Output tokens", fmtInt(r.usage.output_tokens)), metric("Est. cost", fmtUsd(r.estimated_cost_usd)),
     metric("Model calls", r.questions_asked ? "1" : "0"), metric("Questions asked", String(r.questions_asked)),
-    r.questions_skipped ? metric("No photo, not asked", String(r.questions_skipped)) : null));
+    r.questions_skipped ? metric("Skipped: no photo", String(r.questions_skipped)) : null));
   const order = { not_compliant: 0, cannot_assess: 1, compliant: 2 };
   $("campaigns").replaceChildren(...scenario().campaigns.map((c) => {
     const verdict = r.campaigns[c.id];
     const rows = r.checks.filter((k) => k.campaign === c.id).sort((a, b) => order[a.outcome] - order[b.outcome]);
     return el("article", { class: "lane" },
-      el("div", { class: "lane-header" }, el("div", {}, el("h2", { text: c.name }), el("p", { text: `${rows.length} checks from the documents above` })),
+      el("div", { class: "lane-header" }, el("div", {}, el("h2", { text: c.name }), el("p", { text: `${rows.length} checks` })),
         el("span", { class: `badge ${verdict.verdict}`, text: LABEL[verdict.verdict] })),
       el("div", { class: "lane-summary" },
-        el("span", { text: `${verdict.failed.length} failed · ${verdict.unassessed.length} need review` }),
+        el("span", { text: [verdict.failed.length && `${verdict.failed.length} failed`, verdict.unassessed.length && `${verdict.unassessed.length} unsure`].filter(Boolean).join(", ") || "Every check passed" }),
         el("span", { class: verdict.match ? "match" : "mismatch", text: verdict.match ? "Matches expected" : `Expected ${LABEL[verdict.expected]}` })),
       el("ol", { class: "checks" }, rows.map((k) => {
         const p = k.probabilities ? k.probabilities[k.model_leaning || k.outcome] : null; // gated rows show the answer the model leaned to
@@ -331,10 +327,10 @@ function renderTrace() {
     add("EXTRACTION · ONCE", `${prettyModel(x.model)} turned ${files} into ${c.checks.length} checks for ${c.name}`,
       `${x.model} · reasoning ${x.reasoning_effort} · ${fmtInt(x.usage.input_tokens)} in / ${fmtInt(x.usage.output_tokens)} out tokens · ${(x.extracted_at || "").slice(0, 10)}`,
       x.latency_ms ? fmtMs(x.latency_ms) : "",
-      el("details", { class: "trace-details" }, el("summary", { text: `Show the ${c.checks.length} checks and ${c.not_checkable.length} requirements left to a person` }),
+      el("details", { class: "trace-details" }, el("summary", { text: `Show the ${c.checks.length} checks, and ${c.not_checkable.length} rules a photo can't check` }),
         el("ol", { class: "check-list" }, c.checks.map((k) => el("li", {}, `${k.requirement} `,
           el("span", { class: "mono", text: `${k.rule} · ${k.photos.join("/")}${k.uses_reference ? " + lookbook" : ""}` })))),
-        el("p", { class: "muted", text: "Not checked from photos:" }),
+        el("p", { class: "muted", text: "Left to a person:" }),
         el("ul", { class: "check-list" }, c.not_checkable.map((k) => el("li", {}, `${k.requirement} `,
           el("span", { class: "mono", text: k.reason.replaceAll("_", " ") }))))));
   }
@@ -421,8 +417,8 @@ function handleEvent(event, all, run) {
     if (r.visit === state.visit) renderResult(r);
   } else if (event.event === "run_finished") {
     const s = event.summary;
-    addEvent("Verdicts built from the answers", `Any failed check fails a campaign; any check without clear evidence sends it to review · ${s.matches}/${s.campaign_verdicts} match the expected output`, event.t_ms);
-    setStatus(`${s.matches} of ${s.campaign_verdicts} campaign verdicts match the expected output · ${fmtUsd(s.estimated_cost_usd)} estimated`);
+    addEvent("Verdict", `One failed check fails a campaign; an unsure one sends it to a person · ${s.matches}/${s.campaign_verdicts} as expected`, event.t_ms);
+    setStatus(`${s.matches} of ${s.campaign_verdicts} verdicts as expected · ${fmtUsd(s.estimated_cost_usd)}`);
     if (all) renderMatrix(s, event.wall_ms);
   } else if (event.event === "run_error") {
     setStatus(event.error, true);

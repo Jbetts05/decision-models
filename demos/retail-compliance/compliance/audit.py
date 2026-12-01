@@ -107,11 +107,11 @@ def audit_visit(client, scenario, visit, deployment):
             row["outcome"], row["probabilities"] = choice, {k: round(v, 4) for k, v in raw.items()}
             if choice != "cannot_assess" and raw[choice] < MIN_CONFIDENCE:
                 row["outcome"], row["model_leaning"] = "cannot_assess", choice
-                row["reason"] = (f"Low confidence: the model leaned {choice.replace('_', ' ')} at "
-                                 f"{raw[choice]:.0%}, below the {MIN_CONFIDENCE:.0%} gate.")
+                row["reason"] = (f"Unsure ({raw[choice]:.0%} {choice.replace('_', ' ')}), "
+                                 "so a person should check this.")
         else:
             row["outcome"], row["probabilities"] = "cannot_assess", None
-            row["reason"] = "No photo of type " + " or ".join(check["photos"]) + " was uploaded."
+            row["reason"] = "Skipped: no " + " or ".join(check["photos"]) + " photo was uploaded."
         checks.append(row)
     campaigns = {}
     for campaign_id in scenario["campaigns"]:

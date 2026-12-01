@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shelf Check: retail campaign compliance with Decision-1.1</title>
-  <link rel="stylesheet" href="/static/style.css?v=9">
+  <link rel="stylesheet" href="/static/style.css?v=10">
 </head>
 <body>
   <header class="header">
@@ -20,11 +20,10 @@
       <div>
         <span class="eyebrow">LIVE STORE AUDIT</span>
         <h1>Does the store match the campaign?</h1>
-        <p class="intro">A field rep photographs a display. Decision-1.1 checks the photos against every live campaign document in one request, and anything it cannot see clearly goes to a person.</p>
+        <p class="intro">A field rep photographs a display. Decision-1.1 checks the photos against every live campaign in one request. Anything it can't see clearly goes to a person.</p>
       </div>
       <div class="dataset">
         <span class="synthetic">GENERATED IMAGES · FICTIONAL BRANDS</span>
-        <p id="dataset-counts">&nbsp;</p>
       </div>
     </section>
 
@@ -32,8 +31,7 @@
 
     <section class="panel doc-panel" aria-labelledby="doc-heading">
       <div class="panel-header">
-        <div><span class="eyebrow">1 · WHAT THE STORE WAS SENT</span><h2 id="doc-heading">Campaign documents</h2></div>
-        <p class="muted" id="doc-note"></p>
+        <div><span class="eyebrow">1 · THE CAMPAIGN</span><h2 id="doc-heading">What the store was asked to build</h2></div>
       </div>
       <div class="doc-viewer">
         <div class="doc-list" id="doc-list" role="tablist" aria-label="Documents"></div>
@@ -43,7 +41,7 @@
 
     <section class="panel case-panel" aria-labelledby="case-heading">
       <div class="panel-header">
-        <div><span class="eyebrow">2 · STORE VISITS</span><h2 id="case-heading">Store visits</h2></div>
+        <div><span class="eyebrow">2 · THE STORE VISIT</span><h2 id="case-heading">Store visits</h2></div>
         <div class="actions">
           <button id="run-all" class="secondary" type="button">Audit all visits</button>
           <button id="run" class="primary" type="button"><span id="run-label">Run audit</span><span aria-hidden="true">&#8599;</span></button>
@@ -52,7 +50,6 @@
       <div class="cases" id="cases" role="radiogroup" aria-label="Store visit"></div>
       <div class="selected-visit">
         <div id="photos" class="photos" aria-label="Photos the rep uploaded"></div>
-        <span class="muted">Only these photos and the approved checks are sent · expected verdicts withheld</span>
       </div>
     </section>
 
@@ -63,12 +60,12 @@
     <section id="campaigns" class="campaigns" aria-live="polite"></section>
 
     <section class="execution-panel" aria-labelledby="trace-heading">
-      <div class="execution-header"><h3 id="trace-heading">Trace <span id="event-count" class="muted"></span></h3><span class="muted trace-note">Extraction ran once per campaign before any visit; the audit steps are live</span></div>
+      <div class="execution-header"><h3 id="trace-heading">Trace <span id="event-count" class="muted"></span></h3><span class="muted trace-note">Checks were written once, ahead of time. Audit steps are live.</span></div>
       <ol id="events" class="execution-steps"></ol>
     </section>
 
     <details class="expected-panel">
-      <summary>Expected output <span class="muted">/ evaluation only, never sent to the model</span></summary>
+      <summary>Expected result</summary>
       <div id="expected"></div>
     </details>
 
@@ -76,7 +73,7 @@
       <span>Microsoft-Decision-1.1<span class="divider">/</span>Live Foundry inference<span class="divider">/</span>AI-generated store photos, fictional brands</span>
       <button id="download" class="quiet" type="button" disabled>Download run JSON &#8595;</button>
     </footer>
-    <p class="fine-print">Images are AI-generated and checked by hand; results on them demonstrate the pipeline, not accuracy on real store photographs. These visits were chosen as clear examples; the repository's wider evaluation set includes cases the model gets wrong. Costs are estimates from reported input tokens at the published Global Standard rate. Prices in the documents are those agreed with the retailer.</p>
+    <p class="fine-print">These visits are clear examples, not an accuracy benchmark; the repository shows where the model gets it wrong. Costs are estimates.</p>
   </main>
   <dialog id="viewer" class="viewer" aria-label="Photo viewer">
     <figure>
@@ -84,6 +81,6 @@
       <figcaption><span id="viewer-caption"></span><button id="viewer-close" class="quiet" type="button">Close &#10005;</button></figcaption>
     </figure>
   </dialog>
-  <script src="/static/app.js?v=9"></script>
+  <script src="/static/app.js?v=10"></script>
 </body>
 </html>
